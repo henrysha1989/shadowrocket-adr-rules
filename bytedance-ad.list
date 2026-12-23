@@ -267,6 +267,15 @@ DOMAIN,rtlog5-applog-hl.amemv.com,REJECT-DROP
 # 2026-11-21 Clash 日志审计补入：mssdk3-normal-lf.zijieapi.com 12 次（字节埋点，mssdk 族；同族 mssdk.volces 已被拦）
 DOMAIN-SUFFIX,mssdk3-normal-lf.zijieapi.com,REJECT-DROP
 
+# 2026-12-23 对照 LOWERTOP/HongGuo.module 复核：
+#   模块的 *-reading-ad / *-ad-sign 已由上面的 DOMAIN-KEYWORD 覆盖；
+#   这里补 2 条通配符，只扩未枚举的编号变体（adsN-normal-l*、*-misc-l*）。
+#   刻意不收：*-iosreadingvideo.qznovelvod.com / v11-reading-video.qznovelvod.com / v11-cold1.douyinvod.com
+#   （均属内容 CDN，09-29 筛选口径已排除）；动作一律 REJECT-DROP，
+#   不采纳模块的 REJECT，也不采纳它对 p3-ad-sign.byteimg.com 的 DIRECT。
+DOMAIN-WILDCARD,ads*-normal-l*.zijieapi.com,REJECT-DROP
+DOMAIN-WILDCARD,*-misc-l*.fqnovel.com,REJECT-DROP
+
 # ===== 自动收集（以下内容由脚本管理，勿手改）=====
 DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT-DROP
 DOMAIN-SUFFIX,mon0-misc-lf.amemv.com,REJECT-DROP
