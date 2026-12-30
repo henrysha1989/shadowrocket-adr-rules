@@ -1,4 +1,4 @@
-# updated: 2026-10-17 01:00 +0800
+# updated: 2026-12-30 16:35 +0800
 # 条目来源与维护口径 → shadowrocket-config/配置说明.md「自建清单」一节
 DOMAIN-SUFFIX,analytics.oceanengine.com,REJECT-DROP
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT-DROP
@@ -188,30 +188,7 @@ DOMAIN,p9-ad-sign.byteimg.com,REJECT-DROP
 DOMAIN,security-lq.snssdk.com,REJECT-DROP
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT-DROP
 DOMAIN,v6-novelapp.ixigua.com,REJECT-DROP
-DOMAIN-SUFFIX,ec3-core-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ec3-core-lq.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ec5-core-hl.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ec5-core-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ec5-core-lq.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom-normal-m.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom3-normal-hl.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom3-normal-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom3-normal-lq.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom5-normal-hl.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom5-normal-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom5-normal-lq.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom5-normal-m-hj.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom5-normal-zb.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecset3-core-xh.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecset5-core-m-hj.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecset5-core-zb.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,isaas3-normal-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,isaas3-normal-lq.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,isaas5-normal-lf.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,isaas5-normal-lq.ecombdapi.com,REJECT-DROP
 DOMAIN-SUFFIX,lianmengapi5-core-hl.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom3-normal-m-hj.ecombdapi.com,REJECT-DROP
-DOMAIN-SUFFIX,ecom3-normal-zb.ecombdapi.com,REJECT-DROP
 DOMAIN-KEYWORD,reading-ad,REJECT-DROP
 DOMAIN-KEYWORD,-ad-sign,REJECT-DROP
 DOMAIN-KEYWORD,ads-normal,REJECT-DROP
@@ -248,7 +225,6 @@ DOMAIN-SUFFIX,mon.toutiaocloud.com,REJECT-DROP
 DOMAIN-SUFFIX,mon.toutiaocloud.net,REJECT-DROP
 DOMAIN-SUFFIX,mon3-misc.fqnovel.com,REJECT-DROP
 DOMAIN-SUFFIX,mon11-misc.fqnovel.com,REJECT-DROP
-DOMAIN-SUFFIX,timon.zijieapi.com,REJECT-DROP
 DOMAIN-SUFFIX,log.snssdk.com,REJECT-DROP
 DOMAIN-SUFFIX,mon.toutiao.com,REJECT-DROP
 DOMAIN-SUFFIX,rtlog.zijieapi.com,REJECT-DROP
@@ -262,10 +238,8 @@ DOMAIN-SUFFIX,qiezibenpao.com,REJECT-DROP
 DOMAIN-SUFFIX,log-hl.snssdk.com,REJECT-DROP
 DOMAIN-SUFFIX,log-klink.zijieapi.com,REJECT-DROP
 # 2026-10-19 从 clash-for-ios-config 的 4b 内联段迁入（抖音埋点，lite 表不含 hl 变体）
-DOMAIN,rtlog5-applog-hl.amemv.com,REJECT-DROP
 
 # 2026-11-21 Clash 日志审计补入：mssdk3-normal-lf.zijieapi.com 12 次（字节埋点，mssdk 族；同族 mssdk.volces 已被拦）
-DOMAIN-SUFFIX,mssdk3-normal-lf.zijieapi.com,REJECT-DROP
 
 # 2026-12-23 对照 LOWERTOP/HongGuo.module 复核：
 #   模块的 *-reading-ad / *-ad-sign 已由上面的 DOMAIN-KEYWORD 覆盖；
@@ -276,8 +250,23 @@ DOMAIN-SUFFIX,mssdk3-normal-lf.zijieapi.com,REJECT-DROP
 DOMAIN-WILDCARD,ads*-normal-l*.zijieapi.com,REJECT-DROP
 DOMAIN-WILDCARD,*-misc-l*.fqnovel.com,REJECT-DROP
 
+# 2026-12-30 补漏/收口：
+#   zlink.ugsdk.cn —— 番茄/红果广告落地（DragonRead 模块、hongguo-lite 均拦；12-28 Clash 日志 1 次 GeoSite(CN) 直连）
+#   mssdk.volces.com —— 字节埋点 SDK（Clash lite 表在拦，12-28 拦 12 次；11-03 小火箭日志还是 FINAL,DIRECT）
+#   Pangle/穿山甲海外 —— pangle.io / pangle-b.io / pangleglobal.com / tiktokpangle(-b).us
+#   lianmengapi —— 穿山甲联盟 API；小火箭侧原本被 direct-custom 整域 ecombdapi DIRECT 抢走（Clash 有
+#     DOMAIN-KEYWORD,lianmengapi,REJECT 兜底）。这里补关键字，direct-custom 改成显式电商子域。
+#   另删 23 条 ecombdapi 电商子域 + 5 条与 direct-custom 重复的死规则（见 direct-custom.list 同日注释）
+DOMAIN,zlink.ugsdk.cn,REJECT-DROP
+DOMAIN-SUFFIX,mssdk.volces.com,REJECT-DROP
+DOMAIN-SUFFIX,pangle.io,REJECT-DROP
+DOMAIN-SUFFIX,pangle-b.io,REJECT-DROP
+DOMAIN-SUFFIX,pangleglobal.com,REJECT-DROP
+DOMAIN-SUFFIX,tiktokpangle.us,REJECT-DROP
+DOMAIN-SUFFIX,tiktokpangle-b.us,REJECT-DROP
+DOMAIN-KEYWORD,lianmengapi,REJECT-DROP
+
+
 # ===== 自动收集（以下内容由脚本管理，勿手改）=====
-DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT-DROP
-DOMAIN-SUFFIX,mon0-misc-lf.amemv.com,REJECT-DROP
 DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT-DROP
 DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT-DROP
