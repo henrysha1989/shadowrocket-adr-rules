@@ -1,4 +1,4 @@
-# updated: 2026-12-30 16:35 +0800
+# updated: 2026-12-30 18:15 +0800
 # 条目来源与维护口径 → shadowrocket-config/配置说明.md「自建清单」一节
 DOMAIN-SUFFIX,analytics.oceanengine.com,REJECT-DROP
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT-DROP
@@ -265,6 +265,18 @@ DOMAIN-SUFFIX,pangleglobal.com,REJECT-DROP
 DOMAIN-SUFFIX,tiktokpangle.us,REJECT-DROP
 DOMAIN-SUFFIX,tiktokpangle-b.us,REJECT-DROP
 DOMAIN-KEYWORD,lianmengapi,REJECT-DROP
+
+
+# 2026-12-30 18:15 ShadowStore 模块比对（fmz200 ByteDance/FanQieNovel/JinRongToutiao、zirawell toutiao/fanqie）：
+#   track.toutiao.com（3 个模块一致）、ug-sinfonlinea.bytedance.com（番茄模块）、xlog-va.byteoversea.com（字节模块）、
+#   clk.gentags.net（今日头条，bmk 广告表也有）—— 4 个都是纯追踪/日志，5 张自建表都没收。
+#   刻意不收：s1/s2/s3/a3.pstatp.com、a3.bytecdn.cn（图片 CDN，会伤内容）、content-open / webcast-open.douyin.com
+#   （内容/直播接口）、novelapp / default.ixigua.com（西瓜内容）、-normal-lq.zijieapi.com（过宽后缀）、
+#   byteorge.com（裸父域）、tosv.*.byted.org（内部/测试）、video-cn.snssdk.com（11-07 已定放行）。
+DOMAIN-SUFFIX,track.toutiao.com,REJECT-DROP
+DOMAIN-SUFFIX,ug-sinfonlinea.bytedance.com,REJECT-DROP
+DOMAIN-SUFFIX,xlog-va.byteoversea.com,REJECT-DROP
+DOMAIN-SUFFIX,clk.gentags.net,REJECT-DROP
 
 
 # ===== 自动收集（以下内容由脚本管理，勿手改）=====
