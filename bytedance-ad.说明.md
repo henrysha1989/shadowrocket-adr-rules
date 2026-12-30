@@ -182,3 +182,14 @@ BlockHttpDNS(1) → AdvertisingLite_Domain(2) → AdvertisingLite(3) → Privacy
 - **2026-10-09 立**：三层模型；`bytedance-ad.list` +5 埋点主机（`mon.toutiaocloud.com/.net`、
   `mon3/mon11-misc.fqnovel.com`、`timon.zijieapi.com`）；模块收敛为 14 条（删掉已被 L1 整族拦掉的
   pangolin/pglstatp 分支，MITM 域名 6 → 4）；校验器加 `--against` 分层检查。
+- **2026-12-30 收口**：
+  - 修掉「整域直连吃死 L1」：`direct-custom.list` 的 `DOMAIN-SUFFIX,ecombdapi.com,DIRECT` 拆成 23 个显式电商子域；
+    `bytedance-ad.list` 删掉同 23 条 ecombdapi 电商规则，保留 `lianmengapi5-core-hl` 并补 `DOMAIN-KEYWORD,lianmengapi`。
+    原因：小火箭侧 direct-custom 排在 bytedance-ad 之前，整域 DIRECT 会把穿山甲联盟 API 一起放走
+    （Clash 侧有 `DOMAIN-KEYWORD,lianmengapi,REJECT` 兜底，小火箭没有；11-03 小火箭日志里 ecombdapi 全走 DIRECT）。
+  - 补 `DOMAIN,zlink.ugsdk.cn`（番茄/红果广告落地；DragonRead 模块、hongguo-lite 都拦）、
+    `DOMAIN-SUFFIX,mssdk.volces.com`（埋点；12-28 Clash 日志被 lite 拦 12 次、11-03 小火箭日志 FINAL,DIRECT）、
+    Pangle 海外 5 域（`pangle.io` / `pangle-b.io` / `pangleglobal.com` / `tiktokpangle.us` / `tiktokpangle-b.us`）。
+  - 删 5 条与 direct-custom 重复的死规则（`rtlog5-applog-hl.amemv.com`、`log5-applog-lf.fqnovel.com`、
+    `mon0-misc-lf.amemv.com`、`timon.zijieapi.com`、`mssdk3-normal-lf.zijieapi.com`）。
+  - 校验：`validate-list.mjs` 补 `DOMAIN-WILDCARD` 类型；bytedance-ad.list 247 条 0 error。
