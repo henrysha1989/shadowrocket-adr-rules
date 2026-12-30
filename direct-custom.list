@@ -67,7 +67,32 @@ DOMAIN-SUFFIX,fp-it.fengkongcloud.com,DIRECT
 # 2026-10-21 抖音直播商品（小黄车）打不开/提示无网络：ByteDanceAd 表把 ecombdapi 的电商 API 全拦了
 #   （实测近 12h 里 ecset5-core-m-hj / ecom5-normal-zb / ecom-normal-m / ec3-core-lf … 合计 1,000+ 次 REJECT）。
 #   电商接口属功能域，整域放行；广告/埋点仍在其它表里拦。
-DOMAIN-SUFFIX,ecombdapi.com,DIRECT
+# 2026-12-30 拆成逐个电商子域：整域 DIRECT 会把 lianmengapi5-core-hl（穿山甲联盟 API）一起放走，
+#   而小火箭侧 bytedance-ad.list 排在这张表之后、抢不回来（Clash 侧有 DOMAIN-KEYWORD,lianmengapi 兜底）。
+#   未列出的 ecombdapi 子域由后面的 China_Domain / GEOIP,CN 直连。
+DOMAIN-SUFFIX,ec3-core-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ec3-core-lq.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ec5-core-hl.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ec5-core-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ec5-core-lq.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom-normal-m.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom3-normal-hl.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom3-normal-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom3-normal-lq.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom3-normal-m-hj.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom3-normal-zb.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom5-normal-hl.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom5-normal-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom5-normal-lq.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom5-normal-m-hj.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecom5-normal-zb.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecset3-core-xh.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecset5-core-m-hj.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,ecset5-core-zb.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,isaas3-normal-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,isaas3-normal-lq.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,isaas5-normal-lf.ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,isaas5-normal-lq.ecombdapi.com,DIRECT
 
 # 2026-10-21 Firebase 崩溃上报：lite 表在拦（7.6h 实测 248 次），拦了不影响广告、只制造重试还丢崩溃数据。
 DOMAIN-SUFFIX,crashlyticsreports-pa.googleapis.com,DIRECT
