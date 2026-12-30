@@ -193,3 +193,9 @@ BlockHttpDNS(1) → AdvertisingLite_Domain(2) → AdvertisingLite(3) → Privacy
   - 删 5 条与 direct-custom 重复的死规则（`rtlog5-applog-hl.amemv.com`、`log5-applog-lf.fqnovel.com`、
     `mon0-misc-lf.amemv.com`、`timon.zijieapi.com`、`mssdk3-normal-lf.zijieapi.com`）。
   - 校验：`validate-list.mjs` 补 `DOMAIN-WILDCARD` 类型；bytedance-ad.list 247 条 0 error。
+- **2026-12-30 18:15 ShadowStore 模块比对**（fmz200 ByteDance/FanQieNovel/JinRongToutiao、zirawell toutiao/fanqie）：
+  补 4 条未覆盖且无上游兜底的纯追踪/日志域 —— `track.toutiao.com`、`ug-sinfonlinea.bytedance.com`、
+  `xlog-va.byteoversea.com`、`clk.gentags.net`（动作 REJECT-DROP，251 条 0 error）。
+  刻意不收：pstatp/bytecdn 图片 CDN（s1/s2/s3/a3…）、content-open / webcast-open.douyin.com（内容/直播接口）、
+  novelapp/default.ixigua.com、`-normal-lq.zijieapi.com`（过宽后缀）、byteorge.com（裸父域）、
+  tosv.*.byted.org（内部/测试）、video-cn.snssdk.com（11-07 已定放行）。明细见 `scratch/shadowstore/分析.md`。
